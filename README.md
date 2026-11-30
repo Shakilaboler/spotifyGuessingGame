@@ -1,3 +1,5 @@
+> **Team project.** Built as a group project for a course. Team: [@Shakilaboler](https://github.com/Shakilaboler) (me) and [@RyanT524](https://github.com/RyanT524). Starter template provided by GitHub Classroom. Most commits in this repository are mine.
+
 # Group Project 2
 
 # Overview
