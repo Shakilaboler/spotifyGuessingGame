@@ -1,0 +1,58 @@
+<section class="card narrow" aria-labelledby="leaderboard-title">
+  <h1 id="leaderboard-title">Leaderboard</h1>
+
+  @if (leaderboard.entries().length === 0) {
+    <p class="muted">No scores yet. Finish a game to add yours.</p>
+  } @else {
+    <div class="table-wrap">
+      <table class="scores">
+        <caption class="visually-hidden">
+          Top 10 scores on this device
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Rank</th>
+            <th scope="col">Name</th>
+            <th scope="col">Score</th>
+            <th scope="col">Mode</th>
+            <th scope="col">Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (entry of leaderboard.entries(); track $index) {
+            <tr>
+              <td>{{ $index + 1 }}</td>
+              <th scope="row">{{ entry.name }}</th>
+              <td>{{ entry.score }}</td>
+              <td>{{ entry.mode === 'quiz' ? 'Quiz' : 'Endless' }}</td>
+              <td>{{ entry.date | date: 'mediumDate' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <div class="actions">
+    @if (auth.isLoggedIn()) {
+      <a class="btn btn-primary" routerLink="/play">Play a game</a>
+    } @else {
+      <a class="btn btn-primary" routerLink="/">Start</a>
+    }
+    @if (leaderboard.entries().length > 0) {
+      @if (confirming()) {
+        <button type="button" class="btn btn-danger" (click)="clear()">
+          Yes, clear all scores
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="confirming.set(false)">
+          Cancel
+        </button>
+      } @else {
+        <button type="button" class="btn btn-secondary" (click)="confirming.set(true)">
+          Clear leaderboard
+        </button>
+      }
+    }
+  </div>
+  <p role="status" class="success">{{ message() }}</p>
+</section>

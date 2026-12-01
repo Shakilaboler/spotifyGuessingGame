@@ -1,0 +1,43 @@
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <a class="brand" routerLink="/">Who's Who</a>
+  <nav aria-label="Main">
+    <ul class="nav-list">
+      <li>
+        <a
+          routerLink="/"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: true }"
+          >Home</a
+        >
+      </li>
+      <li>
+        <a routerLink="/settings" routerLinkActive="is-active" ariaCurrentWhenActive="page"
+          >Settings</a
+        >
+      </li>
+      <li>
+        <a routerLink="/leaderboard" routerLinkActive="is-active" ariaCurrentWhenActive="page"
+          >Leaderboard</a
+        >
+      </li>
+      @if (auth.isLoggedIn()) {
+        <li>
+          <button type="button" class="link-button" (click)="logout()">Log out</button>
+        </li>
+      }
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="site-main" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <p>
+    Built by Shakila Boler. Uses the Spotify Web API. Not affiliated with or endorsed by Spotify.
+  </p>
+</footer>

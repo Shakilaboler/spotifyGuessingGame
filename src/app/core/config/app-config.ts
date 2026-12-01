@@ -1,0 +1,43 @@
+import { InjectionToken } from '@angular/core';
+
+/** Runtime settings loaded from app-config.json before the app starts. */
+export interface AppConfig {
+  /** Spotify Client ID. Public by design. Empty when the app is not set up yet. */
+  readonly spotifyClientId: string;
+  /** Redirect URI registered in the Spotify dashboard. */
+  readonly spotifyRedirectUri: string;
+}
+
+export const APP_CONFIG = new InjectionToken<AppConfig>('APP_CONFIG');
+
+const CLIENT_ID_PATTERN = /^[A-Za-z0-9]{32}$/;
+
+/** Validates untrusted JSON and fills in safe defaults. */
+export function normalizeConfig(raw: unknown, origin: string): AppConfig {
+  const source = typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : {};
+  const clientId =
+    typeof source['spotifyClientId'] === 'string' ? source['spotifyClientId'].trim() : '';
+  const redirect =
+    typeof source['spotifyRedirectUri'] === 'string' ? source['spotifyRedirectUri'].trim() : '';
+
+  return {
+    spotifyClientId: CLIENT_ID_PATTERN.test(clientId) ? clientId : '',
+    spotifyRedirectUri: redirect || `${origin}/callback`,
+  };
+}
+
+/** Loads app-config.json. Falls back to an unconfigured app instead of failing to start. */
+export async function loadAppConfig(
+  fetchFn: typeof fetch = fetch,
+  origin: string = window.location.origin,
+): Promise<AppConfig> {
+  try {
+    const response = await fetchFn('app-config.json', { cache: 'no-store' });
+    if (!response.ok) {
+      return normalizeConfig({}, origin);
+    }
+    return normalizeConfig(await response.json(), origin);
+  } catch {
+    return normalizeConfig({}, origin);
+  }
+}

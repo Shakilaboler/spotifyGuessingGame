@@ -1,0 +1,81 @@
+<section class="card narrow" aria-labelledby="settings-title">
+  <h1 id="settings-title">Game settings</h1>
+  <p class="muted">Your choices are saved on this device.</p>
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="stack">
+    <fieldset>
+      <legend>Mode</legend>
+      <label class="option">
+        <input type="radio" formControlName="mode" value="quiz" />
+        <span><strong>Quiz.</strong> A set number of songs. Every correct answer is a point.</span>
+      </label>
+      <label class="option">
+        <input type="radio" formControlName="mode" value="infinite" />
+        <span><strong>Endless.</strong> Keep going until your first wrong answer.</span>
+      </label>
+    </fieldset>
+
+    @if (form.controls.mode.value === 'quiz') {
+      <div class="field">
+        <label for="quiz-length">Songs per quiz</label>
+        <select id="quiz-length" formControlName="quizLength">
+          @for (length of quizLengths; track length) {
+            <option [ngValue]="length">{{ length }} songs</option>
+          }
+        </select>
+      </div>
+    }
+
+    <fieldset>
+      <legend>Difficulty</legend>
+      <label class="option">
+        <input type="radio" formControlName="difficulty" value="easy" />
+        <span><strong>Easy.</strong> {{ clipSeconds.easy }} seconds per song.</span>
+      </label>
+      <label class="option">
+        <input type="radio" formControlName="difficulty" value="medium" />
+        <span><strong>Medium.</strong> {{ clipSeconds.medium }} seconds per song.</span>
+      </label>
+      <label class="option">
+        <input type="radio" formControlName="difficulty" value="hard" />
+        <span><strong>Hard.</strong> {{ clipSeconds.hard }} seconds per song.</span>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Songs come from</legend>
+      <label class="option">
+        <input type="radio" formControlName="source" value="top" />
+        <span><strong>Your top tracks.</strong> What you play most on Spotify.</span>
+      </label>
+      <label class="option">
+        <input type="radio" formControlName="source" value="saved" />
+        <span><strong>Your Liked Songs.</strong> The tracks you saved.</span>
+      </label>
+      <label class="option">
+        <input type="radio" formControlName="source" value="genre" />
+        <span><strong>A genre.</strong> Songs found with Spotify search.</span>
+      </label>
+    </fieldset>
+
+    @if (form.controls.source.value === 'genre') {
+      <div class="field">
+        <label for="genre">Genre</label>
+        <select id="genre" formControlName="genre">
+          @for (genre of genres; track genre.value) {
+            <option [value]="genre.value">{{ genre.label }}</option>
+          }
+        </select>
+      </div>
+    }
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Save settings</button>
+      <button type="button" class="btn btn-secondary" (click)="reset()">Reset to defaults</button>
+      @if (auth.isLoggedIn()) {
+        <a class="btn btn-secondary" routerLink="/play">Play</a>
+      }
+    </div>
+    <p class="success" role="status">{{ savedMessage() }}</p>
+  </form>
+</section>
