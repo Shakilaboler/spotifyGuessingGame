@@ -38,9 +38,10 @@ interface SpotifyTrack {
 }
 
 @Component({
-  selector: "app-audio-player",
-  templateUrl: "./audio-player.component.html",
-  styleUrls: ["./audio-player.component.css"],
+    selector: "app-audio-player",
+    templateUrl: "./audio-player.component.html",
+    styleUrls: ["./audio-player.component.css"],
+    standalone: false
 })
 export class AudioPlayerComponent implements OnInit {
   @ViewChild("audioPlayer") audioPlayer!: ElementRef<HTMLAudioElement>;

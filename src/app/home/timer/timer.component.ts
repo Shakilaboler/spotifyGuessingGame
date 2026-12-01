@@ -1,9 +1,10 @@
 import { Component, Input, OnInit, OnDestroy } from "@angular/core";
 
 @Component({
-  selector: "app-timer",
-  templateUrl: "./timer.component.html",
-  styleUrls: ["./timer.component.css"],
+    selector: "app-timer",
+    templateUrl: "./timer.component.html",
+    styleUrls: ["./timer.component.css"],
+    standalone: false
 })
 export class TimerComponent implements OnInit, OnDestroy {
   @Input() selectedDifficulty: string = "easy";

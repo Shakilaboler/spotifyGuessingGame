@@ -7,9 +7,10 @@ import { Router } from "@angular/router";
 // const TOKEN_KEY = "whos-who-access-token";
 
 @Component({
-  selector: "app-home",
-  templateUrl: "./home.component.html",
-  styleUrls: ["./home.component.css"],
+    selector: "app-home",
+    templateUrl: "./home.component.html",
+    styleUrls: ["./home.component.css"],
+    standalone: false
 })
 export class HomeComponent {
   constructor(private router: Router) {}

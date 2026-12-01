@@ -75,9 +75,10 @@ async function getAdditionalWrongAnswer(
 }
 
 @Component({
-  selector: "app-game-play",
-  templateUrl: "./game-play.component.html",
-  styleUrls: ["./game-play.component.css"],
+    selector: "app-game-play",
+    templateUrl: "./game-play.component.html",
+    styleUrls: ["./game-play.component.css"],
+    standalone: false
 })
 export class GamePlayComponent
   implements OnInit, AfterViewInit, TimerComponent
