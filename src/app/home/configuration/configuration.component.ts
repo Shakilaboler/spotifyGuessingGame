@@ -1,27 +1,26 @@
-import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy, inject } from "@angular/core";
 import { Router } from "@angular/router";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { GameConfigService } from "src/services/game-config.service";
 import { getSpotifyToken, request } from "src/services/api";
+import { FormsModule } from "@angular/forms";
 
 @Component({
     selector: "app-configuration",
     templateUrl: "./configuration.component.html",
     styleUrls: ["./configuration.component.css"],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule]
 })
 export class ConfigurationComponent implements OnInit {
+  private router = inject(Router);
+  private http = inject(HttpClient);
+  private gameConfigService = inject(GameConfigService);
+
   artists: any[] = [];
   selectedArtistId: string = "";
   selectedDifficulty: string = "easy";
   gameplayMode: string = "infinite";
-
-  constructor(
-    private router: Router,
-    private http: HttpClient,
-    private gameConfigService: GameConfigService
-  ) {}
 
   async ngOnInit() {}
 

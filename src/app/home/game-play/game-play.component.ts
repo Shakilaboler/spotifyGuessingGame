@@ -1,11 +1,4 @@
-import {
-  AfterViewInit,
-  Component,
-  OnInit,
-  ViewChild,
-  NgZone,
-  ChangeDetectionStrategy
-} from "@angular/core";
+import { AfterViewInit, Component, OnInit, ViewChild, NgZone, ChangeDetectionStrategy, inject } from "@angular/core";
 import { Router } from "@angular/router";
 import {
   fetchFromSpotify,
@@ -80,11 +73,16 @@ async function getAdditionalWrongAnswer(
     templateUrl: "./game-play.component.html",
     styleUrls: ["./game-play.component.css"],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [TimerComponent, AudioPlayerComponent]
 })
 export class GamePlayComponent
   implements OnInit, AfterViewInit, TimerComponent
 {
+  private router = inject(Router);
+  private answerTrackerService = inject(AnswerTrackerService);
+  private gameConfigService = inject(GameConfigService);
+  private ngZone = inject(NgZone);
+
   countdown: number;
   answers: string[];
   selectedAnswer: string = "";
@@ -106,12 +104,7 @@ export class GamePlayComponent
   @ViewChild(AudioPlayerComponent) audioPlayer!: AudioPlayerComponent;
   @ViewChild(TimerComponent) timerComponent!: TimerComponent;
 
-  constructor(
-    private router: Router,
-    private answerTrackerService: AnswerTrackerService,
-    private gameConfigService: GameConfigService,
-    private ngZone: NgZone
-  ) {
+  constructor() {
     this.countdown = 30;
     this.answers = [];
     this.gameplayMode = "infinite";

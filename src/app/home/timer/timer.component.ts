@@ -4,8 +4,7 @@ import { Component, Input, OnInit, OnDestroy, ChangeDetectionStrategy } from "@a
     selector: "app-timer",
     templateUrl: "./timer.component.html",
     styleUrls: ["./timer.component.css"],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class TimerComponent implements OnInit, OnDestroy {
   @Input() selectedDifficulty: string = "easy";

@@ -8,8 +8,8 @@ describe('GamePlayComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ GamePlayComponent ]
-    })
+    imports: [GamePlayComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(GamePlayComponent);

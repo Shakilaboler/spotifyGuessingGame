@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from "@angular/core";
+import { Component, ChangeDetectionStrategy, inject } from "@angular/core";
 import { Router } from "@angular/router";
 // import fetchFromSpotify, { request } from "../../services/api";
 
@@ -10,11 +10,11 @@ import { Router } from "@angular/router";
     selector: "app-home",
     templateUrl: "./home.component.html",
     styleUrls: ["./home.component.css"],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class HomeComponent {
-  constructor(private router: Router) {}
+  private router = inject(Router);
+
 
   // genres: String[] = ["House", "Alternative", "J-Rock", "R&B"];
   // selectedGenre: String = "";

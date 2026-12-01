@@ -1,8 +1,9 @@
 // leaderboard.component.ts
 
-import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy, inject } from "@angular/core";
 import { Router } from "@angular/router";
 import { AnswerTrackerService } from "src/services/answer-tracker.service";
+import { FormsModule } from "@angular/forms";
 
 interface RouterState {
   score: number;
@@ -13,18 +14,18 @@ interface RouterState {
     templateUrl: "./leaderboard.component.html",
     styleUrls: ["./leaderboard.component.css"],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule]
 })
 export class LeaderboardComponent implements OnInit {
+  private router = inject(Router);
+  private answerTrackerService = inject(AnswerTrackerService);
+
   gameOverMessage: string;
   correctAnswers: number;
   userName: string;
   leaderboard: { name: string; score: number }[] = [];
 
-  constructor(
-    private router: Router,
-    private answerTrackerService: AnswerTrackerService
-  ) {
+  constructor() {
     this.gameOverMessage = "Game Over!";
     this.correctAnswers = 0;
     this.userName = "";

@@ -1,12 +1,4 @@
-import {
-  Component,
-  OnInit,
-  ViewChild,
-  ElementRef,
-  Output,
-  EventEmitter,
-  ChangeDetectionStrategy
-} from "@angular/core";
+import { Component, OnInit, ViewChild, ElementRef, Output, EventEmitter, ChangeDetectionStrategy, inject } from "@angular/core";
 import { GameConfigService } from "src/services/game-config.service";
 import { getSpotifyToken, request } from "src/services/api";
 
@@ -42,18 +34,17 @@ interface SpotifyTrack {
     selector: "app-audio-player",
     templateUrl: "./audio-player.component.html",
     styleUrls: ["./audio-player.component.css"],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class AudioPlayerComponent implements OnInit {
+  private gameConfigService = inject(GameConfigService);
+
   @ViewChild("audioPlayer") audioPlayer!: ElementRef<HTMLAudioElement>;
   @Output() audioLoaded = new EventEmitter<void>();
   audioSrc: string = "";
   playDuration: number = 30000;
   artistId: string = "";
   artistName: string = "";
-
-  constructor(private gameConfigService: GameConfigService) {}
 
   ngOnInit() {
     console.log("AudioPlayerComponent initialized");

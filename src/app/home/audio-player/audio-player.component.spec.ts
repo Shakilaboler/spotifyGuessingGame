@@ -8,8 +8,8 @@ describe('AudioPlayerComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [AudioPlayerComponent]
-    });
+    imports: [AudioPlayerComponent]
+});
     fixture = TestBed.createComponent(AudioPlayerComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
