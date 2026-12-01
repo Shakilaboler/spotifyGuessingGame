@@ -3,6 +3,7 @@ import { DestroyRef, Injectable, InjectionToken, computed, inject, signal } from
 import { SpotifyApiService } from '../core/spotify/spotify-api.service';
 import { describeSpotifyError } from '../core/spotify/spotify-errors';
 import { GameTrack } from '../core/spotify/spotify-models';
+import { DEMO_TRACKS } from './demo/demo-tracks';
 import { CLIP_SECONDS, GameSettings, GameSettingsService } from './game-settings.service';
 import { CLIP_PLAYER } from './playback/clip-player';
 import {
@@ -38,6 +39,8 @@ export class GameStore {
   private readonly settingsService = inject(GameSettingsService);
   private readonly player = inject(CLIP_PLAYER);
   private readonly random = inject(RANDOM_SOURCE);
+  /** Set in demo mode. The game then uses these songs and never calls Spotify. */
+  private readonly demoTracks = inject(DEMO_TRACKS, { optional: true });
 
   private pool: GameTrack[] = [];
   private readonly usedIds = new Set<string>();
@@ -165,6 +168,9 @@ export class GameStore {
   }
 
   private loadTracks(settings: GameSettings): Promise<GameTrack[]> {
+    if (this.demoTracks) {
+      return Promise.resolve([...this.demoTracks]);
+    }
     switch (settings.source) {
       case 'top':
         return this.api.getTopTracks();

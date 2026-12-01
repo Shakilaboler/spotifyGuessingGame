@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { authGuard } from './core/auth/auth.guard';
+import { DEMO_TRACKS, DEMO_TRACK_LIST } from './game/demo/demo-tracks';
 
 export const routes: Routes = [
   {
@@ -22,6 +23,13 @@ export const routes: Routes = [
     path: 'play',
     title: "Play | Who's Who",
     canActivate: [authGuard],
+    loadComponent: () => import('./pages/play/play-page').then((m) => m.PlayPage),
+  },
+  {
+    // Demo mode: made-up songs and picture clues. No Spotify account needed.
+    path: 'demo',
+    title: "Demo | Who's Who",
+    providers: [{ provide: DEMO_TRACKS, useValue: DEMO_TRACK_LIST }],
     loadComponent: () => import('./pages/play/play-page').then((m) => m.PlayPage),
   },
   {

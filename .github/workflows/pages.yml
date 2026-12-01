@@ -1,0 +1,58 @@
+name: Deploy to GitHub Pages
+
+# Publishes the game to https://shakilaboler.github.io/spotifyGuessingGame/
+# Demo mode works with no setup. Spotify login turns on when the repository variable
+# SPOTIFY_CLIENT_ID is set and its Redirect URI is registered in the Spotify dashboard.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build -- --base-href /spotifyGuessingGame/
+        env:
+          SPOTIFY_CLIENT_ID: ${{ vars.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_REDIRECT_URI: https://shakilaboler.github.io/spotifyGuessingGame/callback/
+      - name: Add page copies for direct links and the 404 fallback
+        working-directory: dist/whos-who/browser
+        run: |
+          cp index.html 404.html
+          for route in demo play settings leaderboard callback; do
+            mkdir -p "$route"
+            cp index.html "$route/index.html"
+          done
+          touch .nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/whos-who/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

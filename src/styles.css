@@ -233,6 +233,11 @@ code {
   text-align: left;
 }
 
+.notice summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .notice-inline {
   padding: 0.75rem 1rem;
   border-left: 4px solid var(--focus);
