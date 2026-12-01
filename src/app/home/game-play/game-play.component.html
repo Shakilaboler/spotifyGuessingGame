@@ -13,40 +13,49 @@
           </text>
         </svg>
       </div>
-      <div
-        class="answer-message"
-        *ngIf="showAlbumArt"
-        [class.correct-answer]="isCorrectAnswer"
-        [class.incorrect-answer]="!isCorrectAnswer"
-      >
-        {{ answerMessage }}
-      </div>
-
-      <div *ngIf="showGamePlay">
-        <div class="album-art-container">
-          <img
-            *ngIf="currentTrack?.albumArtUrl"
-            [src]="currentTrack.albumArtUrl"
-            alt="Album Art"
-            class="album-art"
-          />
-          <div class="question-mark-overlay" *ngIf="!showAlbumArt">?</div>
-        </div>
-        <div *ngIf="isLoading" class="loading-indicator">
-          Loading next song...
-        </div>
-        <div class="app-audio-player">
-          <app-audio-player (audioLoaded)="onAudioLoaded()"></app-audio-player>
-        </div>
-        <div class="answers">
-          <button
-            *ngFor="let answer of answers"
-            (click)="onAnswerSelect(answer)"
+      @if (showAlbumArt) {
+        <div
+          class="answer-message"
+          [class.correct-answer]="isCorrectAnswer"
+          [class.incorrect-answer]="!isCorrectAnswer"
           >
-            {{ answer }}
-          </button>
+          {{ answerMessage }}
         </div>
-      </div>
+      }
+
+      @if (showGamePlay) {
+        <div>
+          <div class="album-art-container">
+            @if (currentTrack?.albumArtUrl) {
+              <img
+                [src]="currentTrack.albumArtUrl"
+                alt="Album Art"
+                class="album-art"
+                />
+            }
+            @if (!showAlbumArt) {
+              <div class="question-mark-overlay">?</div>
+            }
+          </div>
+          @if (isLoading) {
+            <div class="loading-indicator">
+              Loading next song...
+            </div>
+          }
+          <div class="app-audio-player">
+            <app-audio-player (audioLoaded)="onAudioLoaded()"></app-audio-player>
+          </div>
+          <div class="answers">
+            @for (answer of answers; track answer) {
+              <button
+                (click)="onAnswerSelect(answer)"
+                >
+                {{ answer }}
+              </button>
+            }
+          </div>
+        </div>
+      }
     </div>
   </div>
 </div>

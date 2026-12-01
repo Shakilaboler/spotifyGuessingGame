@@ -15,7 +15,7 @@
         [(ngModel)]="userName"
         name="userName"
         required
-      />
+        />
       <br />
       <button type="submit">Submit</button>
     </form>
@@ -23,10 +23,12 @@
     <div class="leaderboard-list">
       <h2>Leaderboard</h2>
       <ul>
-        <li *ngFor="let entry of leaderboard">
-          <span>{{ entry.name }}</span>
-          <span>{{ entry.score }} points</span>
-        </li>
+        @for (entry of leaderboard; track entry) {
+          <li>
+            <span>{{ entry.name }}</span>
+            <span>{{ entry.score }} points</span>
+          </li>
+        }
       </ul>
     </div>
 
