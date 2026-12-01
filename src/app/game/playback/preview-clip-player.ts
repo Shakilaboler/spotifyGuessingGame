@@ -12,6 +12,7 @@ export class PreviewClipPlayer implements ClipPlayer {
   private readonly doc = inject(DOCUMENT);
   private audio: HTMLAudioElement = this.doc.createElement('audio');
   private playToken = 0;
+  private removeUnlock: (() => void) | null = null;
 
   readonly status = signal<PlayerStatus>('idle');
   readonly source = signal<AudioSource>('none');
@@ -19,7 +20,10 @@ export class PreviewClipPlayer implements ClipPlayer {
 
   constructor() {
     this.audio.preload = 'auto';
-    inject(DestroyRef).onDestroy(() => this.stop());
+    inject(DestroyRef).onDestroy(() => {
+      this.stop();
+      this.removeUnlock?.();
+    });
   }
 
   prepare(): Promise<void> {
@@ -52,9 +56,35 @@ export class PreviewClipPlayer implements ClipPlayer {
       await this.audio.play();
       if (token === this.playToken) this.status.set('playing');
     } catch {
-      // Autoplay was blocked. The player can press Play on the audio controls.
-      if (token === this.playToken) this.status.set('blocked');
+      // The browser blocked autoplay (common on phones and when the page was opened directly).
+      // Start the song on the next tap or key press anywhere. After that, songs play on their own.
+      if (token === this.playToken) {
+        this.status.set('blocked');
+        this.startOnNextGesture(token);
+      }
     }
+  }
+
+  private startOnNextGesture(token: number): void {
+    this.removeUnlock?.();
+    const start = () => {
+      this.removeUnlock?.();
+      if (token !== this.playToken) return;
+      this.audio
+        .play()
+        .then(() => {
+          if (token === this.playToken) this.status.set('playing');
+        })
+        .catch(() => undefined);
+    };
+    const options = { capture: true } as const;
+    this.doc.addEventListener('pointerdown', start, options);
+    this.doc.addEventListener('keydown', start, options);
+    this.removeUnlock = () => {
+      this.doc.removeEventListener('pointerdown', start, options);
+      this.doc.removeEventListener('keydown', start, options);
+      this.removeUnlock = null;
+    };
   }
 
   async togglePause(): Promise<void> {
@@ -74,6 +104,7 @@ export class PreviewClipPlayer implements ClipPlayer {
 
   stop(): void {
     this.playToken++;
+    this.removeUnlock?.();
     this.audio.pause();
     this.status.set('idle');
   }
