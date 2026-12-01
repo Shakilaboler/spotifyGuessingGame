@@ -1,10 +1,12 @@
-import { bootstrapApplication } from '@angular/platform-browser';
+import { enableProdMode } from '@angular/core';
+import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 
-import { App } from './app/app';
-import { createAppConfig } from './app/app.config';
-import { loadAppConfig } from './app/core/config/app-config';
+import { AppModule } from './app/app.module';
+import { environment } from './environments/environment';
 
-// Read app-config.json first so every service starts with the right Spotify settings.
-loadAppConfig()
-  .then((config) => bootstrapApplication(App, createAppConfig(config)))
-  .catch((error: unknown) => console.error(error));
+if (environment.production) {
+  enableProdMode();
+}
+
+platformBrowserDynamic().bootstrapModule(AppModule)
+  .catch(err => console.error(err));
