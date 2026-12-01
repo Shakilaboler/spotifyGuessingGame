@@ -1,9 +1,10 @@
-import { Component, Input, OnInit, OnDestroy } from "@angular/core";
+import { Component, Input, OnInit, OnDestroy, ChangeDetectionStrategy } from "@angular/core";
 
 @Component({
     selector: "app-timer",
     templateUrl: "./timer.component.html",
     styleUrls: ["./timer.component.css"],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TimerComponent implements OnInit, OnDestroy {

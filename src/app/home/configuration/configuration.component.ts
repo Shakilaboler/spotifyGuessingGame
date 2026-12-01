@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { Router } from "@angular/router";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { GameConfigService } from "src/services/game-config.service";
@@ -8,6 +8,7 @@ import { getSpotifyToken, request } from "src/services/api";
     selector: "app-configuration",
     templateUrl: "./configuration.component.html",
     styleUrls: ["./configuration.component.css"],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ConfigurationComponent implements OnInit {

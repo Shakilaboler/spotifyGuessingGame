@@ -4,6 +4,7 @@ import {
   OnInit,
   ViewChild,
   NgZone,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { Router } from "@angular/router";
 import {
@@ -78,6 +79,7 @@ async function getAdditionalWrongAnswer(
     selector: "app-game-play",
     templateUrl: "./game-play.component.html",
     styleUrls: ["./game-play.component.css"],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GamePlayComponent

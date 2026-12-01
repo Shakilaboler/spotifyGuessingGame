@@ -5,6 +5,7 @@ import {
   ElementRef,
   Output,
   EventEmitter,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { GameConfigService } from "src/services/game-config.service";
 import { getSpotifyToken, request } from "src/services/api";
@@ -41,6 +42,7 @@ interface SpotifyTrack {
     selector: "app-audio-player",
     templateUrl: "./audio-player.component.html",
     styleUrls: ["./audio-player.component.css"],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AudioPlayerComponent implements OnInit {

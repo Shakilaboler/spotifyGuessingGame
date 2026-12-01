@@ -1,6 +1,6 @@
 // leaderboard.component.ts
 
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { Router } from "@angular/router";
 import { AnswerTrackerService } from "src/services/answer-tracker.service";
 
@@ -12,6 +12,7 @@ interface RouterState {
     selector: "app-leaderboard",
     templateUrl: "./leaderboard.component.html",
     styleUrls: ["./leaderboard.component.css"],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LeaderboardComponent implements OnInit {

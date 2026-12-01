@@ -8,7 +8,7 @@ import { AudioPlayerComponent } from "./home/audio-player/audio-player.component
 import { ConfigurationComponent } from "./home/configuration/configuration.component";
 import { GamePlayComponent } from "./home/game-play/game-play.component";
 import { LeaderboardComponent } from "./home/leaderboard/leaderboard.component";
-import { provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from "@angular/common/http";
 import { TimerComponent } from './home/timer/timer.component';
 
 const routes: Routes = [
@@ -30,5 +30,5 @@ const routes: Routes = [
     ],
     bootstrap: [AppComponent], imports: [BrowserModule,
         FormsModule,
-        RouterModule.forRoot(routes)], providers: [provideHttpClient(withInterceptorsFromDi())] })
+        RouterModule.forRoot(routes)], providers: [provideHttpClient(withXhr(), withInterceptorsFromDi())] })
 export class AppModule {}
