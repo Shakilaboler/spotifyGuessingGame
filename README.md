@@ -21,9 +21,10 @@ Author: Shakila Boler
 - Game over screen with the number of correct answers, a name field and a leaderboard saved on your
   device.
 - Log in with Spotify using Authorization Code with PKCE. No secret ever lives in the browser.
-- Demo mode at `/demo` plays the full game with 16 made-up songs and original cover art. No Spotify
-  account needed and no music. Because there is no sound, the "?" over the cover slowly fades as the
-  countdown runs, so the cover becomes the clue.
+- Demo mode at `/demo` plays the full game with real 30 second song previews and album covers from
+  the free iTunes Search API (clean versions only). No Spotify account needed. If the previews cannot
+  load, it plays 16 made-up songs with original cover art instead, and the "?" over the cover slowly
+  fades as the countdown runs, so the cover becomes the clue.
 
 ## Version 2 upgrade
 
@@ -39,7 +40,7 @@ Play (with the audio player and timer) and the leaderboard. The templates and st
 from version 1 nearly line for line. The only visual changes are listed here:
 
 - On phones, the game card no longer runs off the right edge of the screen. Desktop is unchanged.
-- In demo mode, and for songs with no sound, the "?" cover fades as time runs out so there is a
+- For songs with no sound, the "?" cover fades as time runs out so there is a
   clue.
 - Logged in Spotify players see one more menu on Game Configuration, "Songs From", because Spotify
   removed the featured playlists the original game used. When Spotify login is set up but you are
@@ -189,8 +190,8 @@ src/app/
     spotify/               typed Spotify Web API client and error messages
     storage/               safe wrappers around localStorage and sessionStorage
   game/
-    demo/                  made-up demo songs (covers live in public/demo-art)
-    playback/              preview audio, Web Playback SDK and the silent demo player
+    demo/                  demo song previews, plus made-up backup songs (covers in public/demo-art)
+    playback/              preview audio, Web Playback SDK and the demo preview player
     game.store.ts          game rules and state
     question-builder.ts    picks answers and wrong choices
 src/assets/background.jpg  the original background image

@@ -15,7 +15,7 @@ import { DEMO_TRACKS } from '../../game/demo/demo-tracks';
 import { GameStore } from '../../game/game.store';
 import { BrowserClipPlayer } from '../../game/playback/browser-clip-player';
 import { CLIP_PLAYER } from '../../game/playback/clip-player';
-import { SilentClipPlayer } from '../../game/playback/silent-clip-player';
+import { PreviewClipPlayer } from '../../game/playback/preview-clip-player';
 import { choiceLabel } from '../../game/question-builder';
 import { AudioPlayerComponent } from '../audio-player/audio-player.component';
 import { TimerComponent } from '../timer/timer.component';
@@ -33,9 +33,9 @@ const MIN_OVERLAY_OPACITY = 0.3;
     GameStore,
     {
       provide: CLIP_PLAYER,
-      // Demo mode has no sound and no Spotify login, so it never loads the Spotify player.
+      // Demo mode has no Spotify login, so it plays song previews and never loads the Spotify player.
       useFactory: () =>
-        inject(DEMO_TRACKS, { optional: true }) ? new SilentClipPlayer() : new BrowserClipPlayer(),
+        inject(DEMO_TRACKS, { optional: true }) ? new PreviewClipPlayer() : new BrowserClipPlayer(),
     },
   ],
 })
@@ -44,7 +44,7 @@ export class GamePlayComponent implements OnInit {
   private readonly player = inject(CLIP_PLAYER);
   private readonly router = inject(Router);
   private readonly answerTracker = inject(AnswerTrackerService);
-  /** True on the demo route, which plays made-up songs without Spotify. */
+  /** True on the demo route, which plays song previews without Spotify. */
   private readonly demo = inject(DEMO_TRACKS, { optional: true }) !== null;
 
   protected readonly label = choiceLabel;

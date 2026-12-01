@@ -4,6 +4,7 @@ import { SpotifyApiService } from '../core/spotify/spotify-api.service';
 import { describeSpotifyError } from '../core/spotify/spotify-errors';
 import { GameTrack } from '../core/spotify/spotify-models';
 import { DEMO_TRACKS } from './demo/demo-tracks';
+import { DEMO_PREVIEW_LOADER } from './demo/demo-preview-loader';
 import {
   CLIP_SECONDS,
   GameSettings,
@@ -55,6 +56,8 @@ export class GameStore {
   private readonly random = inject(RANDOM_SOURCE);
   /** Set in demo mode. The game then uses these songs and never calls Spotify. */
   private readonly demoTracks = inject(DEMO_TRACKS, { optional: true });
+  /** Set on the demo route. Loads real songs with previews; the made-up songs are the backup. */
+  private readonly demoPreviews = inject(DEMO_PREVIEW_LOADER, { optional: true });
 
   private pool: GameTrack[] = [];
   private readonly usedIds = new Set<string>();
@@ -197,9 +200,18 @@ export class GameStore {
     this.clearRevealTimeout();
   }
 
+  private async loadDemoTracks(fallback: readonly GameTrack[]): Promise<GameTrack[]> {
+    if (this.demoPreviews) {
+      const songs = await this.demoPreviews(this.random).catch(() => []);
+      // Enough real songs for a full game: use them. Otherwise play the made-up songs.
+      if (uniqueTracks(songs).length >= QUIZ_LENGTH + CHOICES_PER_QUESTION) return songs;
+    }
+    return [...fallback];
+  }
+
   private loadTracks(settings: GameSettings): Promise<GameTrack[]> {
     if (this.demoTracks) {
-      return Promise.resolve([...this.demoTracks]);
+      return this.loadDemoTracks(this.demoTracks);
     }
     switch (settings.source) {
       case 'top':

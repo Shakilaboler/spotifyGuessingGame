@@ -1,5 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
+import { GameTrack } from '../../core/spotify/spotify-models';
+
 import { SpotifyApiService } from '../../core/spotify/spotify-api.service';
 import { createMemoryStore } from '../../core/storage/key-value-store';
 import { TEST_CONFIG, testProviders } from '../../../testing/test-helpers';
@@ -7,10 +9,11 @@ import { GameSettingsService, QUIZ_LENGTH } from '../game-settings.service';
 import { GameStore, RANDOM_SOURCE } from '../game.store';
 import { CLIP_PLAYER } from '../playback/clip-player';
 import { SilentClipPlayer } from '../playback/silent-clip-player';
+import { DEMO_PREVIEW_LOADER } from './demo-preview-loader';
 import { DEMO_TRACKS, DEMO_TRACK_LIST } from './demo-tracks';
 
 describe('demo mode', () => {
-  function setup() {
+  function setup(loader?: () => Promise<GameTrack[]>) {
     const api = {
       getTopTracks: vi.fn(),
       getSavedTracks: vi.fn(),
@@ -28,6 +31,7 @@ describe('demo mode', () => {
         { provide: CLIP_PLAYER, useClass: SilentClipPlayer },
         { provide: DEMO_TRACKS, useValue: DEMO_TRACK_LIST },
         { provide: RANDOM_SOURCE, useValue: () => 0 },
+        ...(loader ? [{ provide: DEMO_PREVIEW_LOADER, useValue: loader }] : []),
       ],
     });
     return {
@@ -68,5 +72,40 @@ describe('demo mode', () => {
     expect(player.source()).toBe('none');
     expect(player.status()).toBe('idle');
     expect(player.unavailableReason()).toBeNull();
+  });
+
+  function realSong(n: number): GameTrack {
+    return {
+      id: `itunes-${n}`,
+      uri: `itunes:track:${n}`,
+      name: `Real Song ${n}`,
+      artists: `Artist ${n}`,
+      albumName: 'Album',
+      albumArtUrl: null,
+      previewUrl: `https://example.test/${n}.m4a`,
+      durationMs: 200_000,
+    };
+  }
+
+  it('plays real songs with previews when they load', async () => {
+    const songs = Array.from({ length: 20 }, (_, n) => realSong(n));
+    const { store } = setup(() => Promise.resolve(songs));
+    await store.start();
+    expect(songs).toContain(store.question()!.answer);
+    expect(store.question()!.answer.previewUrl).toBeTruthy();
+  });
+
+  it('falls back to the made-up songs when previews do not load', async () => {
+    const { store } = setup(() => Promise.reject(new Error('offline')));
+    await store.start();
+    expect(DEMO_TRACK_LIST).toContain(store.question()!.answer);
+  });
+
+  it('falls back when too few real songs load for a full game', async () => {
+    const { store } = setup(() =>
+      Promise.resolve([realSong(1), realSong(2), realSong(3), realSong(4)]),
+    );
+    await store.start();
+    expect(DEMO_TRACK_LIST).toContain(store.question()!.answer);
   });
 });
