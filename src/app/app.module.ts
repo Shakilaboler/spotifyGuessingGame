@@ -8,7 +8,7 @@ import { AudioPlayerComponent } from "./home/audio-player/audio-player.component
 import { ConfigurationComponent } from "./home/configuration/configuration.component";
 import { GamePlayComponent } from "./home/game-play/game-play.component";
 import { LeaderboardComponent } from "./home/leaderboard/leaderboard.component";
-import { HttpClientModule } from "@angular/common/http";
+import { provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { TimerComponent } from './home/timer/timer.component';
 
 const routes: Routes = [
@@ -19,23 +19,16 @@ const routes: Routes = [
   { path: "", redirectTo: "/home", pathMatch: "full" },
 ];
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    HomeComponent,
-    AudioPlayerComponent,
-    ConfigurationComponent,
-    GamePlayComponent,
-    LeaderboardComponent,
-    TimerComponent,
-  ],
-  imports: [
-    BrowserModule,
-    FormsModule,
-    RouterModule.forRoot(routes),
-    HttpClientModule,
-  ],
-  providers: [],
-  bootstrap: [AppComponent],
-})
+@NgModule({ declarations: [
+        AppComponent,
+        HomeComponent,
+        AudioPlayerComponent,
+        ConfigurationComponent,
+        GamePlayComponent,
+        LeaderboardComponent,
+        TimerComponent,
+    ],
+    bootstrap: [AppComponent], imports: [BrowserModule,
+        FormsModule,
+        RouterModule.forRoot(routes)], providers: [provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule {}
