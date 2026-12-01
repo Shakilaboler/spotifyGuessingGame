@@ -1,5 +1,5 @@
 .background-container {
-  background-image: url("src/assets/81GzlHrvBDL._AC_UF894,1000_QL80_.jpg");
+  background-image: url('../../../assets/background.jpg');
   background-size: cover;
   background-position: center;
   min-height: 100vh;
@@ -11,7 +11,7 @@
 }
 
 .background-container::before {
-  content: "";
+  content: '';
   position: absolute;
   top: 0;
   right: 0;
@@ -56,7 +56,7 @@
   font-weight: bold;
 }
 
-.form-group input[type="text"],
+.form-group input[type='text'],
 .form-group select {
   font-size: 20px;
   width: 100%;
@@ -66,18 +66,18 @@
   box-sizing: border-box;
 }
 
-.form-group input[type="radio"] {
+.form-group input[type='radio'] {
   margin-right: 5px;
 }
 
-.form-group label[for="infiniteMode"],
-.form-group label[for="quizMode"] {
+.form-group label[for='infiniteMode'],
+.form-group label[for='quizMode'] {
   display: inline;
 }
 
-.form-group option[value="easy"],
-.form-group option[value="medium"],
-.form-group option[value="hard"] {
+.form-group option[value='easy'],
+.form-group option[value='medium'],
+.form-group option[value='hard'] {
   font-size: 20px;
 }
 
@@ -96,10 +96,16 @@ button:hover {
   background-color: #033611;
 }
 
-button[type="submit"] {
+button[type='submit'] {
   margin-left: 5px;
 }
 
 button:first-of-type {
   margin-right: 5px;
+}
+
+/* Added: shown only if Spotify login fails to start. */
+.config-error {
+  color: #c00;
+  font-size: 18px;
 }

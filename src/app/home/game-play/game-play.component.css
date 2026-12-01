@@ -1,5 +1,5 @@
 .global-background-container {
-  background-image: url("src/assets/81GzlHrvBDL._AC_UF894,1000_QL80_.jpg");
+  background-image: url('../../../assets/background.jpg');
   background-size: cover;
   background-position: center;
   min-height: 100vh;
@@ -201,10 +201,7 @@ audio {
   position: absolute; /* Position the text over the circle */
   top: 50%;
   left: 50%;
-  transform: translate(
-    -50%,
-    -50%
-  ); /* Center the text horizontally and vertically */
+  transform: translate(-50%, -50%); /* Center the text horizontally and vertically */
 }
 
 .answer-message {
@@ -229,4 +226,32 @@ audio {
 
 .incorrect-answer {
   color: red;
+}
+
+/* Added: when a song has no sound (demo mode), the "?" slowly fades so the cover becomes the clue. */
+.question-mark-overlay {
+  transition: opacity 1s linear;
+}
+
+/* Added: shown only when the songs cannot be loaded. */
+.game-error {
+  color: red;
+  font-size: 1.2em;
+  text-align: center;
+}
+
+/* Added: keeps the card inside narrow phone screens. Wider screens look exactly as before. */
+@media (max-width: 699px) {
+  .global-background-container,
+  .game-play-container {
+    box-sizing: border-box;
+  }
+
+  .top-buttons button {
+    width: auto;
+  }
+
+  .countdown-svg {
+    flex-shrink: 0;
+  }
 }

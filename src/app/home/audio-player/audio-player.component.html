@@ -1,6 +1,8 @@
 <div class="audio-player">
-  <audio #audioPlayer controls>
-    <source [src]="audioSrc" type="audio/mpeg" />
-    Your browser does not support the audio element.
-  </audio>
+  <audio #audioPlayer controls>Your browser does not support the audio element.</audio>
+  @if (player.source() === 'spotify') {
+    <button type="button" (click)="togglePause()">
+      {{ player.status() === 'playing' ? 'Pause' : 'Play' }}
+    </button>
+  }
 </div>
