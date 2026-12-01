@@ -1,0 +1,17 @@
+/* Added: only shown when the song plays through Spotify in the page, which the audio controls
+   cannot pause. Same green as the other game buttons. */
+button {
+  background-color: #059831;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-left: 10px;
+  vertical-align: top;
+}
+
+button:hover {
+  background-color: #033611;
+}

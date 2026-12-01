@@ -1,84 +1,56 @@
-// leaderboard.component.ts
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
-import { Component, OnInit } from "@angular/core";
-import { Router } from "@angular/router";
-import { AnswerTrackerService } from "src/services/answer-tracker.service";
-
-interface RouterState {
-  score: number;
-}
+import { AnswerTrackerService } from '../../game/answer-tracker.service';
+import { GameLauncherService } from '../../game/game-launcher.service';
+import { LeaderboardService, MAX_NAME_LENGTH } from '../../game/leaderboard.service';
 
 @Component({
-  selector: "app-leaderboard",
-  templateUrl: "./leaderboard.component.html",
-  styleUrls: ["./leaderboard.component.css"],
+  selector: 'app-leaderboard',
+  imports: [FormsModule],
+  templateUrl: './leaderboard.component.html',
+  styleUrl: './leaderboard.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LeaderboardComponent implements OnInit {
-  gameOverMessage: string;
-  correctAnswers: number;
-  userName: string;
-  leaderboard: { name: string; score: number }[] = [];
+export class LeaderboardComponent {
+  private readonly router = inject(Router);
+  private readonly answerTrackerService = inject(AnswerTrackerService);
+  private readonly launcher = inject(GameLauncherService);
+  protected readonly leaderboard = inject(LeaderboardService);
 
-  constructor(
-    private router: Router,
-    private answerTrackerService: AnswerTrackerService
-  ) {
-    this.gameOverMessage = "Game Over!";
-    this.correctAnswers = 0;
-    this.userName = "";
+  protected readonly gameOverMessage = 'Game Over!';
+  protected readonly correctAnswers = this.answerTrackerService.correctAnswerCount;
+  protected readonly maxNameLength = MAX_NAME_LENGTH;
+  protected readonly userName = signal('');
+
+  protected onSubmit(): void {
+    // One game, one leaderboard entry. Pressing Submit again does not add the score twice.
+    if (this.answerTrackerService.saved()) return;
+    const rank = this.leaderboard.add(
+      this.userName(),
+      this.correctAnswers(),
+      this.answerTrackerService.mode(),
+    );
+    if (rank !== null) this.answerTrackerService.saved.set(true);
   }
 
-  ngOnInit(): void {
-    const navigation = this.router.getCurrentNavigation();
-    const state = navigation?.extras.state as RouterState;
-    this.correctAnswers = state ? state.score : 0;
-
-    this.correctAnswers = this.answerTrackerService.getCorrectAnswerCount();
-
-    this.loadLeaderboard();
+  protected goToHomePage(): void {
+    this.answerTrackerService.resetCorrectAnswers();
+    void this.router.navigate(['/home']);
   }
 
-  onSubmit(): void {
-    this.addToLeaderboard();
-
-    this.saveLeaderboard();
-  }
-
-  private loadLeaderboard() {
-    const savedLeaderboard = localStorage.getItem("leaderboard");
-
-    if (savedLeaderboard) {
-      this.leaderboard = JSON.parse(savedLeaderboard);
+  protected goToGamePlay(): void {
+    const route = this.answerTrackerService.playRoute();
+    this.answerTrackerService.resetCorrectAnswers();
+    if (route) {
+      void this.router.navigate([route]);
+    } else {
+      void this.launcher.play();
     }
   }
 
-  private saveLeaderboard() {
-    localStorage.setItem("leaderboard", JSON.stringify(this.leaderboard));
-  }
-
-  goToHomePage() {
-    this.answerTrackerService.resetCorrectAnswers();
-    this.router.navigate(["/home"]);
-  }
-
-  goToGamePlay() {
-    this.answerTrackerService.resetCorrectAnswers();
-    this.router.navigate(["/play"]);
-  }
-
-  clearLeaderboard() {
-    this.leaderboard = [];
-
-    this.saveLeaderboard();
-  }
-
-  addToLeaderboard(): void {
-    if (this.userName.trim() === "") {
-      return;
-    }
-
-    this.leaderboard.push({ name: this.userName, score: this.correctAnswers });
-
-    this.leaderboard.sort((a, b) => b.score - a.score);
+  protected clearLeaderboard(): void {
+    this.leaderboard.clear();
   }
 }

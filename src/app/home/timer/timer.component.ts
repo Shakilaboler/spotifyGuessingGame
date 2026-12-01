@@ -1,53 +1,16 @@
-import { Component, Input, OnInit, OnDestroy } from "@angular/core";
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
+import { GameStore } from '../../game/game.store';
+
+/**
+ * The song countdown, shown in the circle on the game screen.
+ * The counting itself lives in GameStore, so there is only ever one timer per song.
+ */
 @Component({
-  selector: "app-timer",
-  templateUrl: "./timer.component.html",
-  styleUrls: ["./timer.component.css"],
+  selector: 'app-timer',
+  templateUrl: './timer.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TimerComponent implements OnInit, OnDestroy {
-  @Input() selectedDifficulty: string = "easy";
-
-  initialTime: number = 0;
-  timeRemaining: number = 0;
-  timerInterval: any;
-
-  constructor() {}
-
-  ngOnInit(): void {
-    this.initialTime = this.calculateInitialTime();
-    this.timeRemaining = this.initialTime;
-    this.startTimer();
-  }
-
-  ngOnDestroy(): void {
-    clearInterval(this.timerInterval);
-  }
-
-  calculateInitialTime(): number {
-    switch (this.selectedDifficulty) {
-      case "easy":
-        return 30;
-      case "medium":
-        return 20;
-      case "hard":
-        return 10;
-      default:
-        return 30;
-    }
-  }
-
-  startTimer(): void {
-    this.timerInterval = setInterval(() => {
-      this.timeRemaining--;
-      if (this.timeRemaining === 0) {
-        this.resetTimer();
-      }
-    }, 1000);
-  }
-
-  resetTimer(): void {
-    clearInterval(this.timerInterval);
-    this.timeRemaining = this.initialTime;
-  }
+export class TimerComponent {
+  readonly timeRemaining = inject(GameStore).timeLeft;
 }

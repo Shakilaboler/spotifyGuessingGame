@@ -1,5 +1,5 @@
 .background-container {
-  background-image: url("src/assets/81GzlHrvBDL._AC_UF894,1000_QL80_.jpg");
+  background-image: url('../../../assets/background.jpg');
   background-size: cover;
   background-position: center;
   min-height: 100vh;
@@ -29,7 +29,7 @@ label {
   font-weight: bold;
 }
 
-input[type="text"] {
+input[type='text'] {
   width: 80%;
   padding: 10px;
   margin: 5px 0;
@@ -37,7 +37,7 @@ input[type="text"] {
   border-radius: 5px;
 }
 
-button[type="submit"] {
+button[type='submit'] {
   background-color: #059831;
   color: white;
   padding: 10px 20px;
@@ -84,7 +84,7 @@ button:hover {
 
 .game-over {
   font-size: 40px;
-  font-family: "ArcadeClassic", sans-serif;
+  font-family: 'ArcadeClassic', sans-serif;
   color: red;
   animation: blinkRed 1.5s 4;
 }

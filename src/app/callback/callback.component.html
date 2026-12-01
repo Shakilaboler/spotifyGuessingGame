@@ -1,0 +1,11 @@
+<div class="background-container">
+  <div class="config-container">
+    <h2>Connecting to Spotify</h2>
+    @if (error(); as message) {
+      <p role="alert">{{ message }}</p>
+      <button type="button" (click)="navigateToHome()">Home</button>
+    } @else {
+      <p role="status">Finishing login...</p>
+    }
+  </div>
+</div>
