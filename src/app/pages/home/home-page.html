@@ -4,9 +4,16 @@
   <p class="lead">Hear a few seconds of a song. Pick the right title from four choices.</p>
 
   @if (!auth.isConfigured) {
-    <div class="card notice" role="note">
-      <h2>Setup needed</h2>
-      <p>This copy of the game has no Spotify Client ID yet.</p>
+    <div class="actions">
+      <a class="btn btn-primary btn-large" routerLink="/demo">Play the demo</a>
+      <a class="btn btn-secondary" routerLink="/leaderboard">See the leaderboard</a>
+    </div>
+    <p class="muted small">
+      Demo mode uses made-up songs and original cover art. No login and no Spotify account needed.
+    </p>
+    <details class="card notice">
+      <summary>Spotify login is not set up on this copy</summary>
+      <p>To play with your own music, run the game with a Spotify Client ID:</p>
       <ol>
         <li>Create an app in the Spotify Developer Dashboard.</li>
         <li>Add <code>http://127.0.0.1:4200/callback</code> as a Redirect URI.</li>
@@ -16,7 +23,7 @@
         </li>
         <li>Run <code>npm start</code> again.</li>
       </ol>
-    </div>
+    </details>
   } @else if (auth.isLoggedIn()) {
     <div class="actions">
       <a class="btn btn-primary btn-large" routerLink="/play">Play now</a>
@@ -34,8 +41,9 @@
       >
         {{ redirecting() ? 'Opening Spotify...' : 'Log in with Spotify' }}
       </button>
-      <a class="btn btn-secondary" routerLink="/leaderboard">See the leaderboard</a>
+      <a class="btn btn-secondary" routerLink="/demo">Try the demo</a>
     </div>
+    <p class="muted small">The demo needs no login. It uses made-up songs with picture clues.</p>
     @if (error()) {
       <p class="error" role="alert">{{ error() }}</p>
     }

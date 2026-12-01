@@ -26,10 +26,18 @@ export function normalizeConfig(raw: unknown, origin: string): AppConfig {
   };
 }
 
+/**
+ * The app's own URL without a trailing slash, for example https://example.com/game.
+ * It follows the base href, so the default redirect works when the app lives in a sub-folder.
+ */
+export function appBaseUrl(baseUri: string = document.baseURI): string {
+  return new URL('.', baseUri).href.replace(/\/$/, '');
+}
+
 /** Loads app-config.json. Falls back to an unconfigured app instead of failing to start. */
 export async function loadAppConfig(
   fetchFn: typeof fetch = fetch,
-  origin: string = window.location.origin,
+  origin: string = appBaseUrl(),
 ): Promise<AppConfig> {
   try {
     const response = await fetchFn('app-config.json', { cache: 'no-store' });

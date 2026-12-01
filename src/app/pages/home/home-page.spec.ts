@@ -38,10 +38,16 @@ describe('HomePage', () => {
     expect(String(redirect.mock.calls[0]?.[0])).toContain('code_challenge_method=S256');
   });
 
-  it('shows setup steps when no client id is configured', async () => {
+  it('offers the demo and setup steps when no client id is configured', async () => {
     const { element } = await render({ ...TEST_CONFIG, spotifyClientId: '' });
-    expect(element.textContent).toContain('Setup needed');
+    expect(element.querySelector('a[href="/demo"]')?.textContent).toContain('Play the demo');
+    expect(element.textContent).toContain('Spotify login is not set up on this copy');
     expect(element.querySelector('button')).toBeNull();
+  });
+
+  it('offers the demo next to the login button', async () => {
+    const { element } = await render();
+    expect(element.querySelector('a[href="/demo"]')?.textContent).toContain('Try the demo');
   });
 
   it('shows the play link when logged in', async () => {

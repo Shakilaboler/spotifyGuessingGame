@@ -1,7 +1,15 @@
 @switch (game.phase()) {
   @case ('idle') {
     <section class="card narrow center" aria-labelledby="ready-title">
-      <h1 id="ready-title" #focusTarget tabindex="-1">Ready to play?</h1>
+      <h1 id="ready-title" #focusTarget tabindex="-1">
+        {{ demo ? 'Ready to play the demo?' : 'Ready to play?' }}
+      </h1>
+      @if (demo) {
+        <p class="notice-inline" role="note">
+          Demo mode uses 16 made-up songs with original cover art. There is no music. The blurred
+          cover is your clue, and it gets clearer as time runs out. No Spotify account needed.
+        </p>
+      }
       <p class="muted">
         {{
           game.settings().mode === 'quiz' ? game.settings().quizLength + ' songs.' : 'Endless mode.'
@@ -26,7 +34,8 @@
     <section class="card narrow center">
       <h1 #focusTarget tabindex="-1">Loading songs</h1>
       <p class="loading" role="status">
-        <span class="spinner" aria-hidden="true"></span>Getting songs from Spotify...
+        <span class="spinner" aria-hidden="true"></span
+        >{{ demo ? 'Shuffling the demo songs...' : 'Getting songs from Spotify...' }}
       </p>
     </section>
   }
@@ -143,7 +152,13 @@
           <div class="audio-controls">
             @switch (player.source()) {
               @case ('none') {
-                <p class="muted small">No sound for this song. Guess from the album art clue.</p>
+                <p class="muted small">
+                  {{
+                    demo
+                      ? 'Demo mode has no music. Guess from the cover clue.'
+                      : 'No sound for this song. Guess from the album art clue.'
+                  }}
+                </p>
               }
               @default {
                 <button type="button" class="btn btn-secondary" (click)="player.togglePause()">

@@ -1,4 +1,4 @@
-import { loadAppConfig, normalizeConfig } from './app-config';
+import { appBaseUrl, loadAppConfig, normalizeConfig } from './app-config';
 
 const ORIGIN = 'http://127.0.0.1:4200';
 const CLIENT_ID = 'abcdef0123456789abcdef0123456789';
@@ -18,6 +18,14 @@ describe('app config', () => {
       spotifyClientId: '',
       spotifyRedirectUri: `${ORIGIN}/callback`,
     });
+  });
+
+  it('builds the app base url from the base href', () => {
+    expect(appBaseUrl('https://example.github.io/game/')).toBe('https://example.github.io/game');
+    expect(appBaseUrl('https://example.github.io/game/play')).toBe(
+      'https://example.github.io/game',
+    );
+    expect(appBaseUrl(`${ORIGIN}/`)).toBe(ORIGIN);
   });
 
   it('handles junk input', () => {

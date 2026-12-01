@@ -13,10 +13,12 @@ import {
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
+import { DEMO_TRACKS } from '../../game/demo/demo-tracks';
 import { GameStore } from '../../game/game.store';
 import { LeaderboardService, MAX_NAME_LENGTH } from '../../game/leaderboard.service';
 import { BrowserClipPlayer } from '../../game/playback/browser-clip-player';
 import { CLIP_PLAYER } from '../../game/playback/clip-player';
+import { SilentClipPlayer } from '../../game/playback/silent-clip-player';
 import { choiceLabel } from '../../game/question-builder';
 import { GameTrack } from '../../core/spotify/spotify-models';
 
@@ -26,13 +28,23 @@ import { GameTrack } from '../../core/spotify/spotify-models';
   templateUrl: './play-page.html',
   styleUrl: './play-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [GameStore, { provide: CLIP_PLAYER, useClass: BrowserClipPlayer }],
+  providers: [
+    GameStore,
+    {
+      provide: CLIP_PLAYER,
+      // Demo mode has no sound and no Spotify login, so it never loads the Spotify player.
+      useFactory: () =>
+        inject(DEMO_TRACKS, { optional: true }) ? new SilentClipPlayer() : new BrowserClipPlayer(),
+    },
+  ],
 })
 export class PlayPage implements OnInit {
   protected readonly game = inject(GameStore);
   protected readonly player = inject(CLIP_PLAYER);
   protected readonly leaderboard = inject(LeaderboardService);
   private readonly injector = inject(Injector);
+  /** True on the demo route, which plays made-up songs without Spotify. */
+  protected readonly demo = inject(DEMO_TRACKS, { optional: true }) !== null;
 
   protected readonly label = choiceLabel;
   protected readonly maxNameLength = MAX_NAME_LENGTH;
@@ -48,7 +60,8 @@ export class PlayPage implements OnInit {
     if (this.game.phase() !== 'question') return 0;
     if (this.player.source() !== 'none') return 40;
     const ratio = this.game.timeLeft() / this.game.clipSeconds();
-    return Math.round(6 + ratio * 34);
+    // Demo covers are simple shapes, so they start a little clearer than real album art.
+    return this.demo ? Math.round(4 + ratio * 22) : Math.round(6 + ratio * 34);
   });
 
   protected readonly timePercent = computed(

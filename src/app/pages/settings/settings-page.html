@@ -44,6 +44,7 @@
 
     <fieldset>
       <legend>Songs come from</legend>
+      <p class="muted small">Demo mode always uses its own made-up songs.</p>
       <label class="option">
         <input type="radio" formControlName="source" value="top" />
         <span><strong>Your top tracks.</strong> What you play most on Spotify.</span>
@@ -74,6 +75,8 @@
       <button type="button" class="btn btn-secondary" (click)="reset()">Reset to defaults</button>
       @if (auth.isLoggedIn()) {
         <a class="btn btn-secondary" routerLink="/play">Play</a>
+      } @else {
+        <a class="btn btn-secondary" routerLink="/demo">Play the demo</a>
       }
     </div>
     <p class="success" role="status">{{ savedMessage() }}</p>

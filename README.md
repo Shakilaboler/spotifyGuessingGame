@@ -7,6 +7,9 @@ Built with Angular and TypeScript on top of the Spotify Web API.
 
 Author: Shakila Boler
 
+**Play the demo:** <https://shakilaboler.github.io/spotifyGuessingGame/>. Demo mode needs no login.
+It uses 16 made-up songs with original cover art and no music. The blurred cover is the clue.
+
 ![Question screen with a blurred album cover, a timer and four song choices](docs/screenshots/play-question.png)
 
 ## Features
@@ -18,6 +21,8 @@ Author: Shakila Boler
 - Sound from a Spotify preview when one exists, or from Spotify in the page with Premium on a desktop
   browser. When neither is possible, the round becomes an album art clue that sharpens as time runs
   out.
+- Demo mode at `/demo` plays the full game loop with made-up songs and picture clues. No Spotify
+  account needed. All demo titles, artists and covers are fictional and original. There is no audio.
 - Settings and a top 10 leaderboard saved on your device.
 - Works on phones, tablets and desktops. Usable with a keyboard and a screen reader.
 
@@ -152,6 +157,13 @@ npm run build     # production build in dist/whos-who
 
 ## Deploy
 
+The workflow `.github/workflows/pages.yml` publishes every push to `main` to GitHub Pages at
+<https://shakilaboler.github.io/spotifyGuessingGame/>. It builds with the matching base href and
+adds a `404.html` copy of the app so direct links work. Demo mode needs no setup. To turn on Spotify
+login there, set the repository variable `SPOTIFY_CLIENT_ID` and add
+`https://shakilaboler.github.io/spotifyGuessingGame/callback/` as a Redirect URI in the Spotify
+dashboard.
+
 The build is a static site in `dist/whos-who/browser`. Any static host works. Two things to set:
 
 - Set `SPOTIFY_CLIENT_ID` and `SPOTIFY_REDIRECT_URI` in the host's build environment, and add the
@@ -168,7 +180,8 @@ src/app/
     spotify/    typed Spotify Web API client and error messages
     storage/    safe wrappers around localStorage and sessionStorage
   game/
-    playback/   preview audio, Web Playback SDK and the album art fallback
+    demo/       made-up demo songs (covers live in public/demo-art)
+    playback/   preview audio, Web Playback SDK, the album art fallback and the silent demo player
     game.store.ts            game rules and state
     question-builder.ts      picks answers and wrong choices
     game-settings.service.ts saved settings
